@@ -1,0 +1,22 @@
+Q1: python process-run.py 5:100 will run five consecutive instructions (CPU only),
+while python process-run.py -l 5:100,5:100 should switch from task one to task two 
+when process 1 finishes. This will take 10 steps.
+
+Q2: Issues 4 cpu instructions, and one I/O instruction. Should take 4 + 7 steps = 11 steps.
+
+Q3: Flipping the order will allow the I/O to finish while P1 does its 4 CPU instructions, taking 7 steps.
+
+Q4: In this instance, P0 should finish executing its I/O in seven steps instead of transferring control to P1,
+and it should subsequently transfer control to P1 after seven steps to take a total time of 11 steps. 
+
+Q5: Now, after P0 inititiates the run io request and is blocked, the ready P1 will take over and finish execution 
+in 5 steps. During P1's execution, P0 would have finished its I/O and will run io_done right after P1, taking 7 total steps.
+
+Q6: Should run P0's first IO, and then execute all the cpu instructions for P1, P2, and P3 before resuming P0
+
+Q7: This should initiate the first P0 IO, run all of P1's 5 CPU instructions, initiate teh second P0 IO, runn all of P2's instructions, etc. 
+Switching is a good idea because other processed may execute during idle IO periods.
+
+Q8: The three various seeds produce different behavior depending on CPU / IO instances, 
+but IO_RUN_IMMEDIATE seems to consistently perform better than or equal to IO_RUN_LATER.
+Similarly, SWITCH_ON_IO has a better performance than SWITCH_ON_END.
